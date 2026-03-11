@@ -1,0 +1,337 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Astrology Client Manager</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+}
+
+/* FRONT PAGE */
+
+#frontPage{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+
+/* Colorful gradient + image */
+
+background:
+linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+url("https://images.unsplash.com/photo-1502134249126-9f3755a50d78");
+
+background-size:cover;
+background-position:center;
+}
+
+#frontPage h1{
+font-size:60px;
+margin-bottom:10px;
+}
+
+#frontPage p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+.enterBtn{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#ff9800;
+color:white;
+cursor:pointer;
+}
+
+.enterBtn:hover{
+background:#e68900;
+}
+
+/* PAGE SYSTEM */
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+#home{
+background:linear-gradient(135deg,#43cea2,#185a9d);
+color:white;
+}
+
+/* heading */
+
+#home h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+/* inputs */
+
+#home input{
+padding:12px;
+margin:8px;
+width:250px;
+border-radius:8px;
+border:none;
+font-size:15px;
+}
+
+/* buttons */
+
+#home button{
+background:#ff9800;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+#home button:hover{
+background:#e68900;
+}
+/* INPUTS */
+
+input{
+padding:10px;
+margin:5px;
+width:220px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+background:#007BFF;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+/* CLIENT PAGE */
+
+#clientsPage{
+background:linear-gradient(135deg,#667eea,#764ba2,#ff758c);
+background-size:400% 400%;
+animation:gradientMove 10s ease infinite;
+padding-top:40px;
+text-align:center;
+color:white;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* colorful table */
+
+table{
+background:white;
+border-collapse:collapse;
+width:80%;
+margin:auto;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+th{
+background:#ff6a00;
+color:white;
+font-size:18px;
+}
+
+td{
+background:#f9f9f9;
+}
+
+tr:nth-child(even){
+background:#ffe0e0;
+}
+table{
+background:white;
+border-collapse:collapse;
+width:80%;
+margin:auto;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+th{
+background:#333;
+color:white;
+}
+
+</style>
+
+<script>
+
+let clients = JSON.parse(localStorage.getItem("clients")) || [];
+
+function enterSite(){
+document.getElementById("frontPage").style.display="none";
+document.getElementById("home").style.display="flex";
+}
+
+function addClient(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let program=document.getElementById("program").value;
+let amount=document.getElementById("amount").value;
+let date=document.getElementById("date").value;
+let place=document.getElementById("place").value;
+
+clients.push({name,phone,program,amount,date,place});
+
+localStorage.setItem("clients", JSON.stringify(clients));
+
+alert("Client Added");
+
+}function showClients(){
+
+document.getElementById("home").style.display="none";
+document.getElementById("clientsPage").style.display="block";
+
+let table=document.getElementById("clientTable");
+table.innerHTML="";
+
+let total=0;
+
+clients.forEach(function(c,index){
+
+total += Number(c.amount);
+
+let row=`
+<tr>
+<td>${c.name}</td>
+<td>${c.phone}</td>
+<td>${c.program}</td>
+<td>${c.amount}</td>
+<td>${c.date}</td>
+<td>${c.place}</td>
+<td><button onclick="deleteClient(${index})">Delete</button></td>
+</tr>
+`;
+table.innerHTML+=row;
+
+});
+
+document.getElementById("totalAmount").innerText=total;
+
+}
+function deleteClient(index){
+
+clients.splice(index,1);
+
+localStorage.setItem("clients", JSON.stringify(clients));
+
+showClients();
+
+}
+function goBack(){
+
+document.getElementById("clientsPage").style.display="none";
+document.getElementById("home").style.display="flex";
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- FRONT PAGE -->
+
+<div id="frontPage">
+
+<h1>Astrology Manager</h1>
+<p>Client & Program Management System</p>
+
+<button class="enterBtn" onclick="enterSite()">Enter System</button>
+
+</div>
+
+
+<!-- PAGE 1 -->
+
+<div id="home" class="page">
+
+<h1>Add Client</h1>
+
+<input id="name" placeholder="Client Name">
+<input id="phone" placeholder="Phone">
+<input id="program" placeholder="Type of Program">
+<input id="amount" placeholder="Amount">
+<input type="date" id="date">
+<input id="place" placeholder="Program Place">
+<button onclick="addClient()">Add Client</button>
+
+<button onclick="showClients()">Show Clients</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div id="clientsPage" class="page">
+
+<h1>All Clients</h1>
+
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Program</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Place</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody id="clientTable"></tbody>
+
+</table>
+
+<h2>Total Amount: ₹ <span id="totalAmount">0</span></h2>
+
+<br>
+
+<button onclick="goBack()">Back</button>
+
+</div>
+
+</body>
+</html>
+```
